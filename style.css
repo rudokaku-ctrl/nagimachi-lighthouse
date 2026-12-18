@@ -649,3 +649,180 @@ select {
     font-size: 1.94vh;
   }
 }
+
+:root {
+  --lime: #b6ff45;
+}
+#controls {
+  position: fixed;
+  inset: auto 0 1.45vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.45em;
+  margin: auto;
+  padding: 0.48em 1em;
+  width: max-content;
+  height: auto;
+  max-width: 98vw;
+  font:
+    600 clamp(12px, min(2.16vh, 1.56vw), 22px) / 1.18 'Yu Gothic UI',
+    Meiryo,
+    sans-serif;
+  color: #f5f3dd;
+  background: #020a0cd9;
+  box-shadow: 0 2px 8px #0007;
+  border-block: 1px solid #b3c1b54a;
+  flex-wrap: wrap;
+}
+#controls span {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.19em;
+}
+#controls kbd {
+  display: inline-grid;
+  place-items: center;
+  font: bold 0.94em/1.1 monospace;
+  color: #f6f7e5;
+  padding: 0 0.34em;
+  min-width: 1.62em;
+  height: 1.65em;
+  border-radius: 3px;
+  background: #203036;
+  border: 1px solid #bac5b8;
+  border-bottom-width: 2px;
+}
+#controls kbd:last-of-type {
+  margin-right: 0.35em;
+}
+#controls kbd.down {
+  background: var(--lime);
+  border-color: #e7ffca;
+  color: #13230a;
+  box-shadow: 0 0 9px #b6ff458f;
+}
+#bench {
+  padding-bottom: 8.45vh;
+  font-size: clamp(13px, min(2.28vh, 1.72vw), 23px);
+  line-height: 1.35;
+}
+#bench strong {
+  top: 1.45vh;
+}
+#bench small {
+  position: absolute;
+  top: 5.35vh;
+  color: var(--lime);
+  font-size: 1em;
+}
+#bench span {
+  background: #071112a8;
+  padding: 0.1em 0.55em;
+  text-align: center;
+}
+body:has(#modal:not([hidden])) #controls {
+  display: none;
+}
+@keyframes selectedPart {
+  0%,
+  100% {
+    box-shadow:
+      0 0 3px #b6ff45a6,
+      inset 0 0 2px #b6ff4566;
+  }
+  50% {
+    box-shadow:
+      0 0 10px #b6ff45b0,
+      inset 0 0 4px #b6ff4580;
+  }
+}
+#finder i.lit,
+#instrument .dial.selected,
+#paper p.pinned,
+#album img:last-of-type {
+  outline: 2px solid var(--lime);
+  outline-offset: 1px;
+  animation: selectedPart 2.6s ease-in-out infinite;
+}
+#finder b {
+  display: inline-flex;
+  gap: 1em;
+  position: absolute;
+  top: 2%;
+  left: 1.5%;
+  font: 600 clamp(14px, 2.36vh, 23px) monospace;
+}
+#finder i {
+  font-style: normal;
+  padding: 0.3em 0.68em;
+  background: #000b;
+  white-space: nowrap;
+}
+#finder i.lit {
+  color: var(--lime);
+}
+#paper {
+  inset: -6vh 0 0;
+  height: auto;
+}
+#paper p.pinned {
+  background: #435039;
+  color: white;
+}
+#paper .pinned i {
+  border-color: #dfedc6;
+  color: var(--lime);
+}
+#paper .inventory {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-size: 0.82em;
+}
+#paper .details {
+  background: #edd89570;
+  margin: 0.65em 0.65em 0 0;
+  border-inline-start: 3px solid #a66b41;
+  padding: 0.5em;
+  font-size: 0.93em;
+}
+#paper article {
+  max-height: 89vh;
+  overflow: hidden;
+}
+#instrument article {
+  margin-bottom: 7vh;
+  max-height: 88vh;
+}
+#instrument .selected {
+  color: var(--lime);
+}
+@media (max-height: 590px) {
+  #controls {
+    bottom: 1vh;
+    padding: 0.25em 0.8em;
+    gap: 1em;
+  }
+  #instrument article {
+    font-size: 14px;
+    padding: 1.5vh 2vw;
+  }
+  #instrument p {
+    margin: 0.5em 0;
+  }
+  #bench {
+    padding-bottom: 8.4vh;
+  }
+  #bench strong {
+    top: 1vh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #finder i.lit,
+  #instrument .dial.selected,
+  #paper p.pinned,
+  #album img:last-of-type {
+    animation: none;
+  }
+}
