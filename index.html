@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>凪待ちの灯台 ─ The Stillwater Light</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="shade"></div>
+    <main id="home">
+      <canvas id="cover" width="640" height="360" aria-hidden="true"></canvas>
+      <section id="mast">
+        <div id="brand">
+          <h1>凪待ちの灯台</h1>
+          <div class="en"><i></i>THE STILLWATER LIGHT<i></i></div>
+        </div>
+        <nav id="menu">
+          <button id="new">はじめから</button>
+          <button id="load" disabled>つづきから</button>
+          <button id="config">設定</button>
+          <button id="credits">クレジット</button>
+        </nav>
+      </section>
+      <footer>
+        <span
+          ><svg viewBox="0 0 24 24">
+            <path d="M3 15v-3a9 9 0 1 1 18 0v3M3 14q0-2 4-2v9q-4 0-4-2zM21 14q0-2-4-2v9q4 0 4-2z" /></svg
+          >ヘッドホン推奨</span
+        ><button id="sound" aria-label="サウンド切り替え"></button>
+      </footer>
+    </main>
+    <div id="hud" hidden>
+      <div id="task"></div>
+      <div id="aim"></div>
+      <div id="guide"></div>
+      <div id="hint"></div>
+    </div>
+    <div id="finder" hidden><b>●　35 mm</b><span></span></div>
+    <div id="cinema" hidden></div>
+    <div id="flash"></div>
+    <div id="album" hidden></div>
+    <div id="talk" hidden></div>
+    <div id="instrument" hidden></div>
+    <div id="card" hidden></div>
+    <div id="bench" hidden></div>
+    <div id="paper" hidden></div>
+    <div id="modal" hidden></div>
+    <div id="toast"></div>
+    <script src="game.js"></script>
+  </body>
+</html>
