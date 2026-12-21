@@ -826,3 +826,128 @@ body:has(#modal:not([hidden])) #controls {
     animation: none;
   }
 }
+#outing {
+  inset: auto 0 9vh;
+  width: fit-content;
+  height: auto;
+  margin: auto;
+  padding: 0.5em 1.05em;
+  text-align: center;
+  color: #fff3d5;
+  background: #071013dc;
+  font:
+    600 clamp(14px, 2.44vh, 25px) / 1.56 'Yu Gothic UI',
+    Meiryo,
+    sans-serif;
+  border-left: 3px solid var(--lime);
+}
+#outing:empty {
+  display: none;
+}
+#outing strong {
+  color: var(--lime);
+  font-size: 1.25em;
+}
+#hint.outingHint:not(:empty),
+#journal .lit {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+  animation: selectedPart 2.6s ease-in-out infinite;
+}
+#journal {
+  display: grid;
+  place-items: center;
+  background: #07111499;
+  padding-bottom: 7vh;
+}
+#journal article {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  grid-template-rows: auto 1fr;
+  width: min(94vw, 137vh, 1240px);
+  height: min(82vh, 64vw, 768px);
+  background: linear-gradient(
+    90deg,
+    #c8b58a,
+    #eee2c3 4%,
+    #e8d7ae 50%,
+    #95806d 52.6%,
+    #ebdebf 54%,
+    #f0e3c0 96%,
+    #c1a47d
+  );
+  color: #393429;
+  padding: 2.4% 3%;
+  font: 600 clamp(12px, min(2.26vh, 1.56vw), 23px) / 1.43 var(--serif);
+  border: solid 0.43em #413733;
+  outline: 0.27em solid #3e5045;
+  box-shadow: 0 1em 3em #0008;
+}
+#journal header {
+  grid-column: 1/-1;
+  border-bottom: 2px solid #554535;
+  padding-bottom: 0.37em;
+  font-size: 1.37em;
+  letter-spacing: 0.14em;
+}
+#journal small {
+  font-size: 0.66em;
+  margin-left: 1.4em;
+  letter-spacing: 0.01em;
+}
+#journal [data-close] {
+  position: absolute;
+  right: 4%;
+  top: 5%;
+  border-bottom: 1px solid;
+}
+#journal section {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 0.75em;
+  margin: 1.2em 7% 0 0;
+}
+#journal [data-fish] {
+  border: 1px solid #52452e77;
+  font-size: 0.96em;
+  letter-spacing: 0.05em;
+}
+#journal svg {
+  display: block;
+  width: 96%;
+  margin: auto;
+}
+#journal button:hover {
+  color: #933d1e;
+}
+#journal button.lit {
+  background: #84704a44;
+  border-color: #4d4a30;
+}
+#journal aside {
+  padding: 2% 0 0 10%;
+  text-align: center;
+}
+#journal aside svg {
+  width: auto;
+  height: 18vh;
+  max-height: 176px;
+}
+#journal h3 {
+  margin: 0.21em 0;
+  font-size: 1.43em;
+}
+#journal p {
+  margin: 0.7em 0;
+  font-size: 0.91em;
+}
+#journal em {
+  display: block;
+  margin-top: 0.78em;
+  border-top: 1px dotted;
+  padding-top: 0.5em;
+  font-style: normal;
+  color: #673a28;
+}
